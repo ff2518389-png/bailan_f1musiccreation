@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>白欖創作遊戲｜中藥園・叮板卜魚（粵語播放穩定版）</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #fef5e7 0%, #f9e5c1 100%);
+            font-family: 'Segoe UI', 'Noto Sans CJK TC', 'PingFang HK', 'Microsoft YaHei', sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #2d3e2b;
+        }
+        .game-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fffef7;
+            border-radius: 56px;
+            box-shadow: 0 20px 35px rgba(100, 60, 10, 0.2);
+            overflow: hidden;
+            padding: 20px 25px 35px;
+            border: 1px solid #ffdd99;
+        }
+        h1 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 0 0 5px 0;
+            color: #c97e2c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .sub {
+            text-align: center;
+            font-style: italic;
+            color: #a57242;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #ffdd99;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 6px;
+        }
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .control-panel {
+            flex: 0.9;
+            min-width: 260px;
+            background: #fdf8ed;
+            border-radius: 40px;
+            padding: 18px 16px;
+            box-shadow: inset 0 0 0 1px #fff9e8, 0 8px 18px rgba(0,0,0,0.05);
+        }
+        .creation-area {
+            flex: 3;
+            min-width: 420px;
+        }
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            border: 1px solid #ffe0b5;
+        }
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.4rem;
+            color: #b4642c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 8px solid #e7b56a;
+            padding-left: 12px;
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0;
+        }
+        .btn {
+            background: #f1e2c9;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #4a3a28;
+            cursor: pointer;
+            transition: 0.1s linear;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+        }
+        .btn-primary {
+            background: #d9a13b;
+            color: white;
+            box-shadow: 0 4px 0 #7e4a1a;
+        }
+        .btn-warning {
+            background: #e7b874;
+            color: #2d2b1f;
+        }
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 0.8rem;
+        }
+        .btn-icon {
+            background: #ffe1a0;
+            font-size: 1rem;
+        }
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        select, input, textarea {
+            background: #fff6ea;
+            border: 1px solid #e7c28e;
+            border-radius: 40px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+        }
+        .sentences-list {
+            background: #fef7e9;
+            border-radius: 32px;
+            padding: 12px;
+            max-height: 560px;
+            overflow-y: auto;
+        }
+        .sentence-item {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 28px;
+            padding: 14px 16px;
+            border-left: 12px solid #f3bc6e;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .sentence-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .sentence-num {
+            font-weight: bold;
+            background: #f3dbc0;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+        .rhyme-badge {
+            font-size: 0.7rem;
+            background: #fce2b4;
+            border-radius: 20px;
+            padding: 2px 10px;
+        }
+        .sentence-input {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 1rem;
+            border: 2px solid #f1d5aa;
+            border-radius: 40px;
+            font-family: inherit;
+            background: #fffbf2;
+            resize: vertical;
+        }
+        .sentence-stats {
+            font-size: 0.7rem;
+            color: #a7692a;
+            margin-top: 6px;
+            padding-left: 10px;
+            background: #fff2e2;
+            border-radius: 30px;
+            display: inline-block;
+            padding: 4px 12px;
+        }
+        .inline-buttons {
+            margin-top: 12px;
+            border-top: 1px dashed #ffe0b0;
+            padding-top: 10px;
+        }
+        .wordbank-title, .chenzi-title {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #b4642c;
+            margin: 8px 0 5px 0;
+        }
+        .tempo-area {
+            background: #e7d9be;
+            border-radius: 40px;
+            padding: 18px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        .fish-btn {
+            background: #b97f44;
+            border: none;
+            font-size: 1.3rem;
+            padding: 12px 25px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 6px 0 #5e3a1a;
+            cursor: pointer;
+            transition: 0.05s linear;
+        }
+        .fish-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #5e3a1a;
+        }
+        .check-result {
+            background: #f7e6cf;
+            padding: 12px;
+            border-radius: 28px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 20px;
+            color: #ad8a60;
+        }
+        .chenzi-def {
+            background: #f4e5d2;
+            border-radius: 20px;
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            margin-top: 8px;
+            color: #7b4a2a;
+        }
+        .rhyme-hint {
+            background: #eef4e2;
+            border-radius: 20px;
+            padding: 8px 12px;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: #5b7a3a;
+        }
+        .chenzi-manager {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .chenzi-badge {
+            background: #ffe1b3;
+            border-radius: 30px;
+            padding: 3px 12px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .speech-controls {
+            background: #fef0e0;
+            border-radius: 40px;
+            padding: 12px 18px;
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .speech-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .rate-slider {
+            width: 140px;
+            vertical-align: middle;
+        }
+        .writing-formula {
+            background: #e6f0e8;
+            border-left: 8px solid #89b66d;
+            padding: 12px;
+            margin-top: 16px;
+            border-radius: 28px;
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <h1>🌿白欖中藥園🪴</h1>
+    <div style="text-align:center"><span class="sub">🎵 可以使用以下的AI 詞語銀行協助／自行輸入，創作白欖 | 雙數句+尾句押韻 | 完成後把創作的白欖抄在工作紙上並把叮板放在合適的位置 🎵</span></div>
+
+    <div class="two-columns">
+        <div class="control-panel">
+            <div class="card">
+                <h3>🌿 揀藥材主題</h3>
+                <select id="herbSelect" style="width:100%; margin-bottom:12px">
+                    <option value="陳皮">🍊 陳皮 (理氣健脾)</option>
+                    <option value="沉香">🪵 沉香 (行氣止痛)</option>
+                    <option value="菊花">🌼 菊花 (清熱明目)</option>
+                    <option value="枸杞子">🔴 枸杞子 (滋補肝腎)</option>
+                    <option value="百合">⚪ 百合 (潤肺安神)</option>
+                    <option value="艾草">🌿 艾草 (溫經祛濕)</option>
+                    <option value="沙参">🍂 沙參 (養陰清肺)</option>
+                    <option value="蓮子">🪷 蓮子 (清心健脾)</option>
+                </select>
+                <div id="herbHint" class="check-result" style="background:#fff0df; margin-top:5px;">✨ 揀咗藥材，每句下方詞語銀行會自動更新！</div>
+            </div>
+
+            <div class="card">
+                <h3>🎵 韻腳設定</h3>
+                <select id="rhymeSelect" style="width:100%">
+                    <option value="ei_i">🎶 -ei / -i 韻 (氣、味、脾、美、利、地、記)</option>
+                    <option value="o_ou">🎶 -o / -ou 韻 (好、寶、路、到、老、高、草)</option>
+                    <option value="am_im">🎶 -am / -im 韻 (心、深、參、點、甜、驗、尋)</option>
+                    <option value="ing_eng">🎶 -ing / -eng 韻 (醒、靈、精、明、聽、靚)</option>
+                    <option value="aan">🎶 -aan 韻 (簡單、難、山、眼、板、慢、顏)</option>
+                </select>
+                <div id="rhymeHintBox" class="rhyme-hint">📖 常用押韻字：</div>
+                <div class="button-group" style="margin-top:15px;">
+                    <button id="checkWorkBtn" class="btn btn-primary">✅ 檢查作品</button>
+                    <button id="loadExampleBtn" class="btn btn-warning">📜 示例模板</button>
+                </div>
+            </div>
+
+            <div class="writing-formula">
+                <strong>🎓 白欖寫作建議公式</strong><br>
+                📍 第一句（開頭）：講個名（例如：呢味藥材、大家睇下）<br>
+                📍 第二句（特徵）：講個樣或者個味（例如：樣貌普通、味道甘甜）<br>
+                📍 第三句（功效）：講佢醫咩（例如：清熱明目、補氣健脾）<br>
+                📍 第四句（總結）：押韻收尾（例如：真係法寶、身體好）<br>
+                <span style="font-size:0.7rem;">💡 雙數句（第二、四句）同最後一句必須押韻！</span>
+            </div>
+
+            <div class="chenzi-def">
+                <strong>📖 襯字定義</strong><br>
+                基礎句式(3/5/7字)外加嘅虛字/語氣詞，不占主節拍。請在每句下方「手動標記襯字」，系統只會過濾您標記嘅字詞。
+            </div>
+        </div>
+
+        <div class="creation-area">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+                    <h3 style="margin:0">✍️ 逐句創作</h3>
+                    <button id="addSentenceBtn" class="btn btn-sm">➕ 加一句</button>
+                </div>
+                <div id="sentencesContainer" class="sentences-list"></div>
+                <div class="check-result" style="margin-top:12px;">
+                    💡 規則：第2、4、6...句(雙數句) & 最後一句 → 必須押韻 (選定韻腳)<br>
+                    🧧 請手動標記每句嘅襯字，系統會根據標記過濾字數。
+                </div>
+            </div>
+            <div class="card">
+                <h3>📜 完成版白欖</h3>
+                <div id="finalText" style="background:#efe2cc; padding:15px; border-radius:28px; font-family: monospace; white-space: pre-wrap; min-height: 80px; font-size:1rem;">💬 逐句創作後，會自動合成白欖...</div>
+                
+                <!-- 廣東話播放器（純粹，無複製干擾） -->
+                <div class="speech-controls">
+                    <div class="speech-buttons">
+                        <button id="speakBtn" class="btn btn-primary">🔊 播放白欖 (粵語)</button>
+                        <button id="pauseSpeechBtn" class="btn">⏸️ 暫停</button>
+                        <button id="stopSpeechBtn" class="btn">⏹️ 停止</button>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span>🐢 語速</span>
+                        <input type="range" id="rateSlider" class="rate-slider" min="0.5" max="2" step="0.05" value="0.9">
+                        <span>🐇</span>
+                        <span id="rateValue" style="min-width: 40px;">0.9</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tempo-area">
+                <div><strong>🥁 叮板區・卜魚數白欖</strong><br>㩒一下「卜魚」跟住拍子讀白欖，試一試邊一個板嘅位置合適且正確。</div>
+                <div style="display:flex; gap:15px; align-items:center;">
+                    <button id="fishButton" class="fish-btn">卜魚</button>
+                    <div>
+                        <button id="metronomeStart" class="btn btn-primary">🔁 自動節拍</button>
+                        <button id="metronomeStop" class="btn">⏹️ 停</button>
+                        <input type="range" id="bpmSlider" min="50" max="130" value="85" style="width:100px;">
+                        <span id="bpmValue">85 BPM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>🎼 每句下方都有詞語銀行 + 襯字標記。完成後按「播放白欖」即可聆聽粵語朗讀。</footer>
+</div>
+
+<script>
+    // ---------- 藥材詞庫 ----------
+    const herbVocab = {
+        "陳皮": ["陳皮", "果皮", "理氣", "健脾", "化痰", "陳年", "香氣", "老陳皮", "驅寒", "暖胃", "功效好", "順氣", "消滯"],
+        "沉香": ["沉香", "降氣", "納氣", "止痛", "珍貴", "香氣醇", "定驚", "安神", "暖腎", "行氣", "藥中寶", "舒心"],
+        "菊花": ["菊花", "清熱", "明目", "降火", "甘香", "花開", "明亮眼", "散風", "解毒", "秋菊", "淡雅", "護目"],
+        "枸杞子": ["枸杞子", "滋補", "養肝", "明目", "紅寶石", "甜絲絲", "補腎", "益精", "護眼", "養生寶", "強身"],
+        "百合": ["百合", "潤肺", "安神", "清心", "寧靜", "甘甜", "止咳", "養陰", "舒眠", "如玉", "淨心"],
+        "艾草": ["艾草", "溫經", "祛濕", "驅寒", "艾香", "暖宮", "辟邪", "灸草", "祛風", "陽氣", "保健"],
+        "沙参": ["沙參", "養陰", "清肺", "化痰", "益氣", "潤燥", "沙蔘", "補虛", "止咳", "清潤", "生津"],
+        "蓮子": ["蓮子", "清心", "安神", "健脾", "養胃", "蓮香", "去芯", "補脾", "固精", "養心", "白玉"],
+    };
+    const generalWords = ["有益", "真係好", "好健康", "保平安", "暖身心", "最合時", "養生方", "功效強", "老友記", "精神爽", "笑呵呵", "人人讚", "常服樂"];
+
+    // ---------- 生活化韻腳字庫 ----------
+    const rhymeDict = {
+        "ei_i": ["氣","味","脾","美","利","地","記","皮","杞","機","知","滋","治","事","似","字","自","次","意","喜","里","理","李","你","起","死","紙","子","姊","止","指","至","致","志","智","試","是","市","視","詩","時","遲","池","持","始","史","駛","使","司","絲","斯","施","師","獅","屍","思","私","雖","需","隨"],
+        "o_ou": ["好","寶","路","到","老","高","草","補","燥","早","操","道","報","抱","惱","曹","豪","刀","桃","萄","勞","毛","帽","導","島","倒","掃","嫂","討","草","騷","糟","糕","羔","膏","靠","考","巧","奧","懊","澳","傲","拗","暴","飽","包","胞","苞","褒","寶","保","堡","褓","報","豹","鮑","瀑","舖","鋪","蒲","葡","菩","袍","跑","炮","刨","泡","拋","剖","茂","貿","冒","貌","瑁","耄"],
+        "am_im": ["心","深","參","點","甜","驗","尋","沉","林","臨","金","今","甘","敢","感","暗","憾","含","鹹","岩","男","南","藍","籃","覽","濫","鹽","嚴","炎","驗","念","店","點","掂","甜","恬","添","沾","詹","瞻","佔","戰","禪","蟬","閃","閃","陝","摻","衫","苫","扇","煽","騸","善","膳","擅","單","鄲","旦","誕"],
+        "ing_eng": ["醒","靈","精","明","聽","靚","驚","經","京","輕","傾","境","警","敬","竟","競","勁","徑","涇","莖","晶","睛","旌","荊","菁","形","刑","型","幸","行","更","坑","梗","硬","孟","猛","鵬","朋","燈","登","能","等","增","曾","憎","贈","瞪","橙","證","症","稱","乘","剩","朋","盟","恒","騰","崩","層","鵬"],
+        "aan": ["難","山","眼","板","慢","顏","簡單","單","間","關","彎","患","幻","嘆","灘","蘭","欄","爛","慣","還","環","鰻","蠻","刪","奸","慳","晏","雁","諺","岸","罕","漢","汗","旱","翰","瀚","悍","捍","焊","限","硯","演","衍","堰","偃","怨","宛","苑","豌","婉","菀","琬","脘","惋","鴛","淵","冤","灣","玩","完"]
+    };
+
+    // 初始句子（陳皮主題）
+    let sentences = [
+        { text: "呢味藥材係陳皮", wordCount: 7, chenziList: [] },
+        { text: "幫你理順一身氣。", wordCount: 7, chenziList: [] },
+        { text: "唔理化痰定健脾，", wordCount: 7, chenziList: [] },
+        { text: "總之功效最犀利！", wordCount: 7, chenziList: [] }
+    ];
+    let activeSentenceIdx = 0;
+
+    const container = document.getElementById('sentencesContainer');
+    const finalTextDiv = document.getElementById('finalText');
+    const herbSelect = document.getElementById('herbSelect');
+    const rhymeSelect = document.getElementById('rhymeSelect');
+    const rhymeHintBox = document.getElementById('rhymeHintBox');
+
+    rhymeSelect.value = "ei_i";
+    function updateRhymeHint() {
+        const rhyme = rhymeSelect.value;
+        const words = rhymeDict[rhyme] || [];
+        const sample = words.slice(0, 15).join('、');
+        rhymeHintBox.innerHTML = `📖 本韻常用字（共${words.length}字）：${sample}${words.length > 15 ? '…' : ''}`;
+    }
+
+    function removeUserChenzi(text, chenziList) {
+        if (!chenziList || chenziList.length === 0) return text;
+        let result = text;
+        const sorted = [...chenziList].sort((a,b) => b.length - a.length);
+        for (let cz of sorted) {
+            const regex = new RegExp(cz, 'g');
+            result = result.replace(regex, '');
+        }
+        result = result.replace(/[，,。？!；;：""''、\s]/g, '');
+        return result;
+    }
+
+    function getCoreWordCount(sentenceText, chenziList) {
+        const withoutChenzi = removeUserChenzi(sentenceText, chenziList);
+        const chineseChars = withoutChenzi.match(/[\u4e00-\u9fa5]/g);
+        return chineseChars ? chineseChars.length : 0;
+    }
+
+    function getCoreLastChar(sentenceText, chenziList) {
+        const withoutChenzi = removeUserChenzi(sentenceText, chenziList);
+        const chineseChars = withoutChenzi.match(/[\u4e00-\u9fa5]/g);
+        if (!chineseChars || chineseChars.length === 0) return '';
+        return chineseChars[chineseChars.length - 1];
+    }
+
+    function updateFinalText() {
+        let content = sentences.map((s, i) => `句${i+1}：${s.text}`).join('\n');
+        finalTextDiv.innerText = content || "（尚未創作）";
+    }
+
+    function updateSentenceStats(idx) {
+        const statSpan = document.getElementById(`stat-${idx}`);
+        if (!statSpan) return;
+        const sent = sentences[idx];
+        const coreCount = getCoreWordCount(sent.text, sent.chenziList);
+        const required = sent.wordCount;
+        const statusColor = coreCount === required ? '✅' : (coreCount > required ? '⚠️多襯字?' : '❌不足');
+        statSpan.innerText = `${statusColor} 主幹字數: ${coreCount} / ${required} 字 (已過濾手動標記嘅襯字)`;
+    }
+
+    function getCurrentVocab() {
+        const herb = herbSelect.value;
+        return [...(herbVocab[herb] || []), ...generalWords];
+    }
+
+    function manageChenzi(idx) {
+        const sent = sentences[idx];
+        const currentStr = sent.chenziList.join('、');
+        const userInput = prompt(`請輸入第${idx+1}句中的襯字（虛字／語氣詞），多個用逗號隔開。\n例如：呀、啦、我哋、咁樣\n當前襯字：${currentStr || '無'}`, currentStr);
+        if (userInput !== null) {
+            const newList = userInput.split(/[，,、]+/).map(s => s.trim()).filter(s => s !== "");
+            sentences[idx].chenziList = newList;
+            renderSentenceList();
+            updateFinalText();
+        }
+    }
+
+    function renderSentenceList() {
+        container.innerHTML = '';
+        const currentVocab = getCurrentVocab();
+        const currentRhyme = rhymeSelect.value;
+        
+        sentences.forEach((sent, idx) => {
+            const isEven = (idx+1) % 2 === 0;
+            const isLast = (idx === sentences.length-1);
+            const needRhyme = isEven || isLast;
+            const rhymeMsg = needRhyme ? `🔔 需押韻 (${currentRhyme})` : "🟢 可不押韻";
+            const coreCount = getCoreWordCount(sent.text, sent.chenziList);
+            const required = sent.wordCount;
+            const statusColor = coreCount === required ? '✅' : (coreCount > required ? '⚠️多襯字?' : '❌不足');
+            const statText = `${statusColor} 主幹字數: ${coreCount} / ${required} 字 (已過濾手動標記襯字)`;
+            const chenziDisplay = sent.chenziList.length ? `標記襯字：${sent.chenziList.join('、')}` : '未標記襯字';
+            
+            const div = document.createElement('div');
+            div.className = 'sentence-item';
+            div.id = `sentence-item-${idx}`;
+            div.innerHTML = `
+                <div class="sentence-header">
+                    <span class="sentence-num">第${idx+1}句</span>
+                    <span class="rhyme-badge">${rhymeMsg}</span>
+                    <div>
+                        <select class="wordcount-select" data-idx="${idx}" style="margin-right:6px">
+                            <option value="3" ${sent.wordCount === 3 ? 'selected' : ''}>三字句(3字)</option>
+                            <option value="5" ${sent.wordCount === 5 ? 'selected' : ''}>五字句(5字)</option>
+                            <option value="7" ${sent.wordCount === 7 ? 'selected' : ''}>七字句(7字)</option>
+                        </select>
+                        <button class="btn btn-sm btn-icon del-sentence" data-idx="${idx}">🗑️ 刪句</button>
+                    </div>
+                </div>
+                <textarea rows="2" class="sentence-input" data-idx="${idx}" placeholder="請輸入白欖句子，可加口語字詞，然後用下方按鈕標記襯字">${escapeHtml(sent.text)}</textarea>
+                <div class="sentence-stats" id="stat-${idx}">📏 ${statText}</div>
+                <div class="chenzi-manager">
+                    <span class="chenzi-badge">🎭 ${chenziDisplay}</span>
+                    <button class="btn btn-sm btn-primary set-chenzi-btn" data-idx="${idx}">✏️ 標記襯字</button>
+                </div>
+                <div class="inline-buttons">
+                    <div class="wordbank-title">📖 詞語銀行 (${herbSelect.value})</div>
+                    <div class="button-group vocab-group" data-idx="${idx}"></div>
+                    <div class="chenzi-title">🎤 襯字輔助 (語氣詞參考)</div>
+                    <div class="button-group chenzi-ref-group" data-idx="${idx}"></div>
+                </div>
+            `;
+            container.appendChild(div);
+            
+            const vocabGroup = div.querySelector(`.vocab-group`);
+            currentVocab.forEach(word => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-sm';
+                btn.innerText = word;
+                btn.onclick = () => insertToSentence(idx, word);
+                vocabGroup.appendChild(btn);
+            });
+            
+            const commonChenzi = ["呀", "啦", "呢", "咯", "嘅", "我哋", "你哋", "咁樣", "真係", "確係", "啊", "嘛", "啫"];
+            const refGroup = div.querySelector(`.chenzi-ref-group`);
+            commonChenzi.forEach(cz => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-sm';
+                btn.innerText = cz;
+                btn.title = "點擊插入句子，然後記得用「標記襯字」功能標記";
+                btn.onclick = () => insertToSentence(idx, cz);
+                refGroup.appendChild(btn);
+            });
+        });
+        
+        document.querySelectorAll('.wordcount-select').forEach(sel => {
+            sel.addEventListener('change', (e) => {
+                const idx = parseInt(sel.dataset.idx);
+                sentences[idx].wordCount = parseInt(sel.value);
+                updateSentenceStats(idx);
+                updateFinalText();
+                renderSentenceList();
+            });
+        });
+        
+        document.querySelectorAll('.del-sentence').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.idx);
+                if (sentences.length <= 1) {
+                    alert("最少要保留一句！");
+                    return;
+                }
+                sentences.splice(idx, 1);
+                renderSentenceList();
+                updateFinalText();
+            });
+        });
+        
+        document.querySelectorAll('.set-chenzi-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.idx);
+                manageChenzi(idx);
+            });
+        });
+        
+        document.querySelectorAll('.sentence-input').forEach(txt => {
+            txt.addEventListener('input', (e) => {
+                const idx = parseInt(txt.dataset.idx);
+                sentences[idx].text = txt.value;
+                updateFinalText();
+                updateSentenceStats(idx);
+            });
+        });
+    }
+    
+    function insertToSentence(idx, word) {
+        if (idx >= sentences.length) return;
+        sentences[idx].text = sentences[idx].text + word;
+        const textarea = document.querySelector(`.sentence-input[data-idx="${idx}"]`);
+        if (textarea) textarea.value = sentences[idx].text;
+        updateFinalText();
+        updateSentenceStats(idx);
+    }
+    
+    function refreshVocab() {
+        renderSentenceList();
+        const hint = document.getElementById('herbHint');
+        hint.innerHTML = `🍵 當前「${herbSelect.value}」詞語已更新！每句下方詞語銀行已改變。`;
+        setTimeout(() => {
+            hint.innerHTML = `✨ 揀咗藥材，每句下方詞語銀行會自動更新！`;
+        }, 2000);
+    }
+    
+    function checkWork() {
+        const selectedRhyme = rhymeSelect.value;
+        const rhymeSet = new Set(rhymeDict[selectedRhyme] || []);
+        let errors = [];
+        for (let i = 0; i < sentences.length; i++) {
+            const sent = sentences[i];
+            const rawText = sent.text.trim();
+            const coreCount = getCoreWordCount(rawText, sent.chenziList);
+            const required = sent.wordCount;
+            if (coreCount !== required) {
+                errors.push(`第${i+1}句 主幹字數不符：現有 ${coreCount} 字，需要 ${required} 字 (已過濾您標記嘅襯字)。`);
+            }
+            const isEven = (i+1) % 2 === 0;
+            const isLast = (i === sentences.length-1);
+            if (isEven || isLast) {
+                if (coreCount === 0) {
+                    errors.push(`第${i+1}句(需押韻) 主幹冇內容，請至少寫出基礎字數嘅句子。`);
+                } else {
+                    const lastCoreChar = getCoreLastChar(rawText, sent.chenziList);
+                    if (!lastCoreChar || !rhymeSet.has(lastCoreChar)) {
+                        errors.push(`第${i+1}句 主幹結尾字「${lastCoreChar || '?'}」唔押【${selectedRhyme}韻】, 建議改用${Array.from(rhymeSet).slice(0,10).join('、')}`);
+                    }
+                }
+            }
+        }
+        if (errors.length === 0) {
+            alert("🎉 叻叻！主幹字數啱啱好，押韻又正確！可以跟住卜魚拍子讀白欖，加襯字更有味道！");
+        } else {
+            alert("⚠️ 需要修改：\n" + errors.join("\n"));
+        }
+    }
+    
+    function loadExample() {
+        sentences = [
+            { text: "呢味藥材係陳皮", wordCount: 7, chenziList: [] },
+            { text: "幫你理順一身氣。", wordCount: 7, chenziList: [] },
+            { text: "唔理化痰定健脾，", wordCount: 7, chenziList: [] },
+            { text: "總之功效最犀利！", wordCount: 7, chenziList: [] }
+        ];
+        herbSelect.value = "陳皮";
+        rhymeSelect.value = "ei_i";
+        renderSentenceList();
+        updateFinalText();
+        alert("已載入示例 (陳皮主題，押 -ei/-i 韻)\n✨ 四句結構：開頭→特徵→功效→總結押韻！");
+    }
+    
+    // ========== 極簡粵語播放器（無複雜語音選擇，確保手勢觸發）==========
+    let currentUtterance = null;
+    let speechRate = 0.9;
+    const rateSlider = document.getElementById('rateSlider');
+    const rateValue = document.getElementById('rateValue');
+    
+    function getFullTextForSpeech() {
+        // 直接將所有句子用逗號連接，自然停頓
+        return sentences.map(s => s.text).join('，');
+    }
+    
+    function stopSpeaking() {
+        if (window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+        }
+        currentUtterance = null;
+    }
+    
+    function speakCantonese() {
+        const text = getFullTextForSpeech();
+        if (!text || text.trim() === "") {
+            alert("請先創作白欖內容！");
+            return;
+        }
+        // 停止任何正在播放的內容
+        stopSpeaking();
+        
+        // 檢查瀏覽器支援
+        if (!window.speechSynthesis) {
+            alert("您的瀏覽器不支援語音合成，請更換 Chrome 或 Edge 瀏覽器。");
+            return;
+        }
+        
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "zh-HK";   // 香港粵語
+        utterance.rate = speechRate;
+        utterance.pitch = 1.0;
+        utterance.volume = 1;
+        
+        utterance.onend = () => { currentUtterance = null; };
+        utterance.onerror = (event) => {
+            console.warn("語音錯誤", event);
+            // 不顯示複雜提示，僅簡單告知重試
+            alert("播放失敗，請再次點擊「播放白欖」按鈕。");
+            currentUtterance = null;
+        };
+        
+        currentUtterance = utterance;
+        window.speechSynthesis.speak(utterance);
+    }
+    
+    function updateRate() {
+        speechRate = parseFloat(rateSlider.value);
+        rateValue.innerText = speechRate.toFixed(2);
+        // 如果正在播放，重新啟動以套用新語速
+        if (window.speechSynthesis && window.speechSynthesis.speaking) {
+            const currentText = getFullTextForSpeech();
+            if (currentText) {
+                stopSpeaking();
+                const newUtterance = new SpeechSynthesisUtterance(currentText);
+                newUtterance.lang = "zh-HK";
+                newUtterance.rate = speechRate;
+                newUtterance.onend = () => { currentUtterance = null; };
+                newUtterance.onerror = () => { currentUtterance = null; };
+                window.speechSynthesis.speak(newUtterance);
+            }
+        }
+    }
+    
+    // 節拍器
+    let audioCtx = null;
+    let isMetronomeOn = false;
+    let metronomeInterval = null;
+    function initAudio() {
+        if (audioCtx) return audioCtx;
+        try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            return audioCtx;
+        } catch(e) { return null; }
+    }
+    function playFishSound() {
+        try {
+            const ctx = initAudio();
+            if (!ctx) return;
+            const playBeep = () => {
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = 'sine';
+                osc.frequency.value = 650;
+                gain.gain.setValueAtTime(0.28, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+                osc.start();
+                osc.stop(now + 0.2);
+            };
+            if (ctx.state === 'suspended') {
+                ctx.resume().then(() => playBeep()).catch(e=>console.warn);
+            } else {
+                playBeep();
+            }
+        } catch(e) { console.warn(e); }
+    }
+    function startMetronome() {
+        if (isMetronomeOn) stopMetronome();
+        const bpm = parseInt(document.getElementById('bpmSlider').value);
+        const intervalMs = (60 / bpm) * 1000;
+        isMetronomeOn = true;
+        const ctx = initAudio();
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(e=>console.warn);
+        metronomeInterval = setInterval(() => { if(isMetronomeOn) playFishSound(); }, intervalMs);
+    }
+    function stopMetronome() {
+        if (metronomeInterval) { clearInterval(metronomeInterval); metronomeInterval = null; }
+        isMetronomeOn = false;
+    }
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        updateRhymeHint();
+        renderSentenceList();
+        updateFinalText();
+        herbSelect.addEventListener('change', () => refreshVocab());
+        rhymeSelect.addEventListener('change', () => { updateRhymeHint(); renderSentenceList(); });
+        document.getElementById('addSentenceBtn').addEventListener('click', () => {
+            sentences.push({ text: "新句子", wordCount: 5, chenziList: [] });
+            renderSentenceList();
+            updateFinalText();
+        });
+        document.getElementById('checkWorkBtn').addEventListener('click', checkWork);
+        document.getElementById('loadExampleBtn').addEventListener('click', loadExample);
+        document.getElementById('fishButton').addEventListener('click', () => playFishSound());
+        document.getElementById('metronomeStart').addEventListener('click', () => startMetronome());
+        document.getElementById('metronomeStop').addEventListener('click', stopMetronome);
+        document.getElementById('bpmSlider').addEventListener('input', (e) => {
+            document.getElementById('bpmValue').innerText = e.target.value + " BPM";
+            if (isMetronomeOn) startMetronome();
+        });
+        
+        const speakBtn = document.getElementById('speakBtn');
+        speakBtn.addEventListener('click', (e) => {
+            // 用戶手勢點擊，直接播放
+            speakCantonese();
+        });
+        document.getElementById('pauseSpeechBtn').addEventListener('click', () => {
+            if (window.speechSynthesis && window.speechSynthesis.speaking) {
+                window.speechSynthesis.pause();
+            }
+        });
+        document.getElementById('stopSpeechBtn').addEventListener('click', () => {
+            stopSpeaking();
+        });
+        rateSlider.addEventListener('input', updateRate);
+        
+        // 預加載語音 (非必要)
+        if (window.speechSynthesis) {
+            window.speechSynthesis.getVoices();
+        }
+    });
+</script>
+</body>
+</html>
